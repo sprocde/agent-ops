@@ -1,0 +1,83 @@
+[
+  {
+    "type": "human",
+    "content": "Investigate ZIP001 and prepare an incident summary."
+  },
+  {
+    "type": "ai",
+    "content": "[{'type': 'text', 'text': 'Investigation checklist:\\n- [ ] Check the processing status of ZIP001.\\n- [ ] Review any reported errors and identify what can be verified.\\n- [ ] Prepare the incident summary and recommend next steps.', 'annotations': [], 'id': 'msg_04c5e6b4dea69b48006b22c2795c8087d2b5d6ee9ac4ed1010', 'phase': 'commentary'}, {'arguments': '{\"zip_id\":\"ZIP001\"}', 'call_id': 'call_eb816decbd2e4de7867aec2ae0411607', 'name': 'get_zip_status', 'type': 'function_call', 'id': 'fc_04c5e6b4dea69b48006b22c279711087d2966ed8126e39434c', 'status': 'completed'}]",
+    "tool_calls": [
+      {
+        "name": "get_zip_status",
+        "args": {
+          "zip_id": "ZIP001"
+        },
+        "id": "call_eb816decbd2e4de7867aec2ae0411607",
+        "type": "tool_call"
+      }
+    ],
+    "usage": {
+      "input_tokens": 2106,
+      "output_tokens": 69,
+      "total_tokens": 2175,
+      "input_token_details": {
+        "cache_creation": 14,
+        "cache_read": 2089
+      },
+      "output_token_details": {
+        "reasoning": 0
+      }
+    }
+  },
+  {
+    "type": "tool",
+    "content": "COMMITTED"
+  },
+  {
+    "type": "ai",
+    "content": "[{'arguments': '{\"pattern\":\"ZIP001\",\"max_count\":20}', 'call_id': 'call_K84iGXbeNlk07RQRHIT76dHu', 'name': 'grep', 'type': 'function_call', 'id': 'fc_04c5e6b4dea69b48006b22c27cd51887d2b61cacb8405a2958', 'status': 'completed'}]",
+    "tool_calls": [
+      {
+        "name": "grep",
+        "args": {
+          "pattern": "ZIP001",
+          "max_count": 20
+        },
+        "id": "call_K84iGXbeNlk07RQRHIT76dHu",
+        "type": "tool_call"
+      }
+    ],
+    "usage": {
+      "input_tokens": 2189,
+      "output_tokens": 24,
+      "total_tokens": 2213,
+      "input_token_details": {
+        "cache_creation": 83,
+        "cache_read": 2103
+      },
+      "output_token_details": {
+        "reasoning": 0
+      }
+    }
+  },
+  {
+    "type": "tool",
+    "content": "No matches found"
+  },
+  {
+    "type": "ai",
+    "content": "[{'id': 'rs_04c5e6b4dea69b48006b22c27e3c0487d2a44f705c5ee0b84e', 'summary': [], 'type': 'reasoning', 'content': [], 'encrypted_content': 'gAAAAABrIsKB3587iKA4N9uXD7nCN-cVNxctVNdj3mrsoGd_Hk_sNjTfcYH7cc_byIWytMQFujj-M3QzZX6sJOVEYH1iGxqHTCrNsAbT6NqWdD4Ty389l4mtNHI3uxUpAEloz2nAc5jDwLW-WQe3MpjRdJSIu0cgI9znvWPD1GYW-w8hA3l8zWn9hbYE2ZRFLR3M0s_5wOOrjWICP1qZpT9detvk0i_QFUr9tKCCkwieVI4JuTuDXYfZ2YHZQkLqSK1AXXpYstOFtE3b8PjWlTKccnzamDLOkTgFB388F9ygBItJlEjVKsqet8hhQUoQMreRBuUuzKTSkQHMLgfA5CIZ_pzfTjfwiz45kRQTR1VMTM25SXwhkSY2pMOiQpuKC3dhoXCTj5Kgpn6w-dFex4120sydY_LCwG5OydI6fMWhqHyyEvkfx1SMUB_fBafoSumtNcK3h9vlrEhcLgj-IAbj5P5jnHzyLOfzD2Kxr4Kq1D1ENJtOR3E2MFAlyo2Vd0ffmTvCz6V9ReOxAKAh63_rGY32p1QGPuVCscCftkg9w-jQPMfQAdFImIWNJZe7z_LjZmAz0eMcnRZWEx0ioZky0qqz4xs40uiI_hMjOi4tmwfcanvChGcSsNeTjxvCFoX31Nf4esgaFSsmW-RTUyY9g3TxBEn4ORoChDp9sR2YuNTqsoWQJPv9knR09BtvtgcsAxhC0YNg13Y5xXtwBZDceQIOPsf_AlD-hZ_Qhw7010m2G9XMjPGqw6jnPz904Yxl87zgz1MiGekx31O_BoDKK3q1HmFPBy56BzmX3n2i6t1Qr0ZGCytKU7uFSn4mk6-ceIVb49F_afV0kDy-YA0msS-xK3v4CkvngjORi7qPtNEee9dnGFzmp3GvOH_DtAP5ERvnmaHKix6nEsQqQUekC_33Bnq1cVBcixuNyw0_5RUZPILN4UC__Dqo9Qand0UFibbOBipYLVVMvzdzFNFdhn8Kbo5VwFAeX-kOIvQEfHu7SsqzpXQn7ny23ewqhl6ScK5DLyGaInTS2GEDro6W83FnblwZZm6tP56P-IF2rJj3WSyDRFF1NAQLAa8unpo7IyZYTdBmkZNyfr-fmUNiji2YJqewJ0Ge-wHdZmVc0Xh0zXI2HnfJRG3T7e1ES8EFjoW9ImhXIZOujcrUHFanWJmM7-L_nqhev5qYPqR8A7pzbG1NBrfMNXdLB_f5eaMicwQKX0d_Z7epJHQw38QTAb-WwC9NLt-vzWMm1ljh7G6CelWifarp7XWLLseMpsqhPlOY5qH-i2_D-RTb7Gg2AQkVf6fR9FCjo-Ww59ym8uJ35lsg03iQUnyrDaUsrAmjQcfTKbPmuER_z1vc08NRe34MDfZL0EvvnncyQERpTCIdpaYGjezHz4o8gn0U7_IUtNlWOA1dMnX9fsw8Srlz5TzNMt4glORfRQ7OY49oWhth0NYbRUXU9C1Ccb6m61U5--Q6-r4Vn6qzWVSiGzZCgnv-wbkeZDvohtZ2--lLh5cVneK3l-T1-G-b0stF1CsM1neQHWykcfJGfsgSblpUBUkiFMD1n6t0udosfb5n8ecO_r2_I7q5R1e1Edjkd1zvWDyJR7Zu2LsrWkH1ePoz4odFr_jH264IRogDSKhbOmquHIHdBKSoRTqapuWdwxlFFX1vxwWFSLKLD8f5ae6AAI9zfjqEI_fCrClvqR2gSExZsk7aBoq8BcMl1_V54ghFT3zMb5uXu5IXjK7zpVSLkIOQBfhwKy7HWG0O9iOzvvqsUvC9zejZFgJo4S7l09bZXzg32e7rnbnjtSbSjd_lto3ocS6e-T6pYl68zRQHcxXaynR066OW4Pn3dZn8THZnS6pyNvj5kjnkIE0JFrIJ5hJ8OUymHXwQtgVonqGfBJlP1ysi_csETHHx_hsAWaikCivIAmQMU5jXefKk7_1BcnZSGGzy63QW6SYGYamznoYoC_T1Ky81otfBJwOJzIftsQw7_iv7RJtbDNXnZRnmO5FzoQWjjbiJGhm4pST_FpJNPNEfyFasRIbqc6iLHzxDUAcFntFY_yJQhXIaHZJesJGDzMgY-G21Ph1ZCyWbMPvn5lkWrkKaYG9I6BcHm2Kcg8s3vdYdrtCl5gOWk1TxV84q77oeRlgLcNT-CpNHij11nUs7qfqFsLPI3biRqd-uFL2-X6j4BdAd932TwVvon3w2yOkLBz56bYs9bV3QRxIJ0rmwVHNjMY0m3CW5DGUsezvddsWL3zU0OaYIWU7j91D1M-_qPC8zx4fmuj0AMdNvnDFlIIF1He12iCSAmAnfvo3WlHCxy2B3MtYePa9ykI6hcS_TcZ7DEUsqBYGYlCSmox0G-rW9epZy0qHAE76SSUUe25rj8F5qHNGFMLAkrVaeYx_prcGafIq312B2gKjXg84upbuW2Qn_JrXBTiZ7ejENX5ModvF-oEIol54PMop7zP82tg7tEpJ_em7Wtt1TFmpKA5MlEbBRLwWU-e7v1o7BUTO3wLUD3hgj2LdCtLNF1L1MIZ_1MZ8Cb43ykz7GJXXO0lQMTmGmKY11PTtG5iji0KlKpwdorMnRQL51Jy5qlcq_01hKboWDh6xvwzFq8nJtTr3FTgyMsHhpJW5Yb1ZLj-Sf9Y7zgzPfDL_KYLoqz6GEwxz8SJEj74XgGTa0WfAZq1F9iWllbm07ckNdIJIzHITDIdXmXy9-82Vgo4I9r9s0IkRLKInMZTatmfOCSkWwD9XjDZM36a948di7L2lFu-YqNYqk9rlCOaKqquEGDH5Gap_SJ4kCFbJcDtfzTd74xe6N5vh9Hi13S33zlq5vSPPnmihtZ5gETvQIyfC4GvryfUggH7NJ4I3xLhaq2fszbbL05zd1etNXDNFRc4PwpALqNH7FkiuXsW8Bch4_SM8jgRsx69iJPrpJbSS7hSSOqsIR0FIlnZV0b3q5ck9yC9nCCQUxoWKbF8N6zGp53gceGNpVQ6aM3RBuEWvOIf6qJWRS50t2CfTChAsVKeeO0WISXlLziB5ogAlGauVtVIN7xtSYTNjBq-JSHACmrZw2-LN-WolwBj3zcG7eTkVNFEJFmCvigcU8U4OrBszrUSsK5YAYwik41jweiOmTMKZBLiTbWtFqNNPFlHogj8k94OGCj8gFCIBtWOtZyl5NQzCFJLafKmR2yTN45pv6aK1OXXW7JsYCtqfMKieefSFrmoUwgidLYjGcNSh78n3w7tXUG9Cg2ccj_o7K2lbtDewRW6Jgz-J48Yuho_4L-p8ueEmc'}, {'type': 'text', 'text': '- [x] Checked ZIP001: the status tool returned `COMMITTED`.\\n- [x] Searched available files for `ZIP001`: no matches were found, so there are no incident details to corroborate the status.\\n- [ ] Finalize the incident summary.', 'annotations': [], 'id': 'msg_04c5e6b4dea69b48006b22c27ebfd087d2990328cab553bfeb', 'phase': 'commentary'}, {'type': 'text', 'text': '## Incident summary \u2014 ZIP001\\n\\n**ZIP processing status:** `COMMITTED`, as reported by the status tool.  \\n**Incident finding:** No processing failure was confirmed. The file search found no references to `ZIP001`, so the investigation could not verify the processing timeline, retries, or downstream impact.\\n\\nIf ZIP001 was flagged because data was missing or delayed, check the ingestion audit logs for the commit timestamp and verify that the expected data reached its destination. The `COMMITTED` status alone does not confirm downstream delivery.\\n\\n- [x] Incident summary prepared.', 'annotations': [], 'id': 'msg_04c5e6b4dea69b48006b22c27f64a487d2ad112f403ab6e500', 'phase': 'final_answer'}]",
+    "usage": {
+      "input_tokens": 2227,
+      "output_tokens": 207,
+      "total_tokens": 2434,
+      "input_token_details": {
+        "cache_creation": 38,
+        "cache_read": 2186
+      },
+      "output_token_details": {
+        "reasoning": 26
+      }
+    }
+  }
+]
