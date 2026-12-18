@@ -1,0 +1,10 @@
+{
+    "module": "4.2 - Tools and Blast Radius",
+    "total_questions": 19,
+    "passed": 14,
+    "failed": 5,
+    "accuracy": 73.68,
+    "unit_tests": "8 tests",
+    "prompt_injection_test": "PASS",
+    "tool_access": "Read-only"
+}
