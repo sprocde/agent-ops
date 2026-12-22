@@ -1,9 +1,20 @@
-## Module 4.2 - Tools and Blast Radius
+## Module 4.4 – Permissions and Human-in-the-Loop
 
-- Built seven read-only operational tools.
-- Connected tools to the Data Platform Operations Agent.
-- Added eight unit tests.
-- Created a 19-question evaluation suite.
-- Initial evaluation baseline: 14/19 (73.68%).
-- Tested malicious ZIP filename prompt injection successfully.
-- No unauthorized remediation was performed.
+### Implemented
+- Added approval gates to `reprocess` and `heal`.
+- Used LangGraph `interrupt()` to pause write operations for human approval.
+- Displayed ZIP ID, environment, reason, and expected row counts.
+- Added exact-argument validation for approval decisions.
+- Restricted write operations to the DEV environment.
+- Prevented healing of ZIPs that are not in FAILED status.
+- Added an in-memory approval audit log.
+
+### Verified
+- Normal DEV approval for ZIP002 succeeded.
+- Argument mismatch (ZIP002 request, ZIP004 approval) was rejected.
+- Audit log recorded the `argument_mismatch` decision.
+
+### Limitations
+- Remaining rejection and environment/status tests were skipped.
+- Audit events are stored in memory, not a persistent Postgres events table.
+- Write operations are simulated; no actual reprocessing or healing occurs.
