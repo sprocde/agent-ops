@@ -1,14 +1,32 @@
+import os
+
+from dotenv import load_dotenv
+from psycopg_pool import ConnectionPool
+
 from deepagents.backends import (
-    StateBackend,
     StoreBackend,
     CompositeBackend,
     FilesystemBackend,
 )
 
-from langgraph.store.memory import InMemoryStore
+from langgraph.store.postgres import PostgresStore
 
 
-store = InMemoryStore()
+load_dotenv()
+
+database_url = os.getenv("AGENT_OPS_DATABASE_URL")
+
+pool = ConnectionPool(
+    conninfo=database_url,
+    max_size=10,
+    kwargs={
+        "autocommit": True,
+        "prepare_threshold": 0,
+    },
+)
+
+store = PostgresStore(pool)
+store.setup()
 
 memory_backend = StoreBackend(
     namespace=lambda runtime: ("agent_memories",),
