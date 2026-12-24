@@ -3,6 +3,7 @@ from langchain.chat_models import init_chat_model
 from langchain.agents.middleware import ModelCallLimitMiddleware
 from deepagents import create_deep_agent
 
+from deepagents.middleware.skills import SkillsMiddleware
 from agent.tracing import save_trace
 from agent.budget import TokenBudgetMiddleware
 from agent.backend import backend
@@ -93,10 +94,17 @@ delete_incident_memory,
         backend=backend,
         middleware=[
             ModelCallLimitMiddleware(
-                run_limit=8,
+                run_limit=15,
                 exit_behavior="end",
             ),
-            TokenBudgetMiddleware(max_tokens=50000),
+            TokenBudgetMiddleware(max_tokens=100000),
+            SkillsMiddleware(
+
+    backend=backend,
+
+    sources=["/skills/"],
+
+),
         ],
         checkpointer=InMemorySaver(),
     )

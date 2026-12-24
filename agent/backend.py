@@ -2,6 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from psycopg_pool import ConnectionPool
+from pathlib import Path
 
 from deepagents.backends import (
     StoreBackend,
@@ -33,12 +34,18 @@ memory_backend = StoreBackend(
     store=store,
 )
 
+skills_backend = FilesystemBackend(
+    root_dir=str(Path(__file__).resolve().parent.parent / "skills"),
+    virtual_mode=True,
+)
+
 backend = CompositeBackend(
     default=FilesystemBackend(
         root_dir="/workspace",
         virtual_mode=True,
     ),
-    routes={
-        "/memories/": memory_backend,
-    },
+  routes={
+    "/memories/": memory_backend,
+    "/skills/": skills_backend,
+},
 )
